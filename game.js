@@ -90,7 +90,6 @@
         const label = document.createElement('div');
         label.className = 'reflex-player-label';
         label.textContent = names[player];
-        label.setAttribute('aria-live', 'polite');
         const grid = document.createElement('div');
         grid.className = 'reflex-grid';
         grid.setAttribute('aria-label', 'Tablero de 21 objetivos');
@@ -128,52 +127,16 @@
     function activateReflexTarget(player, previousIndex = -1) {
       if (!S?.running || S.mode !== 'reflex') return;
       const arena = document.querySelector('.reflex-arena[data-player="' + (player + 1) + '"]');
-      const index = reflexIndex([previousIndex, S.hazards[player]]);
+      const index = reflexIndex([previousIndex]);
       const target = arena.querySelectorAll('.reflex-target')[index];
       S.targets[player] = index;
       target.classList.add('lit');
       tone(player === 0 ? 740 : 620, .09, 'sine', .12);
     }
-    function removeReflexHazard(player, arena) {
-      const index = S.hazards[player];
-      if (index < 0) return;
-      const target = arena.querySelectorAll('.reflex-target')[index];
-      target.classList.remove('hazard');
-      target.setAttribute('aria-label', 'Círculo ' + (index + 1));
-      S.hazards[player] = -1;
-      S.hazardNext[player] = S.t - (1.5 + Math.random() * 1.5);
-    }
-    function updateReflexHazards() {
-      for (let player = 0; player < S.playerCount; player++) {
-        if (S.reflexLevels[player] < 2) continue;
-        const arena = document.querySelector('.reflex-arena[data-player="' + (player + 1) + '"]');
-        const label = arena.querySelector('.reflex-player-label');
-        if (label.classList.contains('level-notice') && S.t <= S.noticeUntil[player]) {
-          label.textContent = S.names[player];
-          label.classList.remove('level-notice');
-        }
-        if (S.t > S.hazardNext[player]) continue;
-        if (S.hazards[player] >= 0) {
-          removeReflexHazard(player, arena);
-        } else {
-          const index = reflexIndex([S.targets[player]]);
-          const target = arena.querySelectorAll('.reflex-target')[index];
-          S.hazards[player] = index;
-          S.hazardNext[player] = S.t - 2.5;
-          target.classList.add('hazard');
-          target.setAttribute('aria-label', 'Círculo ' + (index + 1) + ', obstáculo: no tocar');
-        }
-      }
-    }
     function hitReflexTarget(player, index) {
       if (!S?.running || S.mode !== 'reflex') return;
       const arena = document.querySelector('.reflex-arena[data-player="' + (player + 1) + '"]');
       if (S.targets[player] !== index) {
-        if (S.hazards[player] === index) {
-          S.scores[player] = Math.max(0, S.scores[player] - 150);
-          $('#reflex-score-' + player).textContent = String(S.scores[player]).padStart(5, '0');
-          removeReflexHazard(player, arena);
-        }
         S.misses[player]++;
         S.streaks[player] = 0;
         arena.classList.add('miss');
@@ -189,15 +152,6 @@
       S.maxStreaks[player] = Math.max(S.maxStreaks[player], S.streaks[player]);
       $('#reflex-score-' + player).textContent = String(S.scores[player]).padStart(5, '0');
       sfx.ok(S.streaks[player]);
-      if (S.reflexLevels[player] === 1 && S.scores[player] >= 1000) {
-        S.reflexLevels[player] = 2;
-        S.hazardNext[player] = S.t - 1.5;
-        S.noticeUntil[player] = S.t - 2.5;
-        const label = arena.querySelector('.reflex-player-label');
-        label.textContent = 'NIVEL 2 · EVITA LA X';
-        label.classList.add('level-notice');
-        sfx.lvl();
-      }
       const session = S;
       setTimeout(() => { if (S === session) activateReflexTarget(player, index) }, 120);
     }
@@ -213,8 +167,6 @@
           t: 45, level: 1, items: [], running: false, mode: 'reflex', playerCount: players,
           names: Array.from({ length: players }, (_, index) => 'JUGADOR ' + (index + 1)),
           scores: Array(players).fill(0), targets: Array(players).fill(-1),
-          reflexLevels: Array(players).fill(1), hazards: Array(players).fill(-1),
-          hazardNext: Array(players).fill(0), noticeUntil: Array(players).fill(0),
           hits: Array(players).fill(0), misses: Array(players).fill(0), streaks: Array(players).fill(0), maxStreaks: Array(players).fill(0)
         };
         renderReflexBoards(players, S.names);
@@ -330,7 +282,6 @@
         S.t = Math.max(0, S.t - dt);
         updateReflexClock();
         if (S.t <= 0) { end(); return }
-        updateReflexHazards();
         raf = requestAnimationFrame(loop);
         return;
       }

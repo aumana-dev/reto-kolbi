@@ -2482,12 +2482,6 @@
       flex: 0 0 auto
     }
 
-    .reflex-player-label.level-notice {
-      color: #ffb264;
-      font-size: clamp(13px, 1.8vmin, 18px);
-      text-shadow: 0 0 12px rgba(243, 112, 33, .6)
-    }
-
     .reflex-arena[data-player="2"] .reflex-player-label {
       color: var(--kolbi-orange)
     }
@@ -2543,20 +2537,6 @@
       background-repeat: no-repeat;
       background-size: contain;
       box-shadow: 0 0 0 5px rgba(50, 195, 50, .2), 0 0 34px rgba(50, 195, 50, .85)
-    }
-
-    .reflex-target.hazard {
-      border-color: #ffbbb0;
-      background: radial-gradient(circle, #f24539, #9d1c1c);
-      box-shadow: 0 0 0 4px rgba(242, 69, 57, .2), 0 0 24px rgba(242, 69, 57, .7)
-    }
-
-    .reflex-target.hazard::after {
-      content: "X";
-      color: #fff;
-      font: 800 clamp(20px, 6cqh, 48px) Manrope, "Segoe UI", sans-serif;
-      line-height: 1;
-      text-shadow: 0 1px 5px rgba(0, 0, 0, .8)
     }
 
     .reflex-arena[data-player="2"] .reflex-target.lit {
