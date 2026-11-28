@@ -2311,6 +2311,16 @@
       text-align: center
     }
 
+    .card.is-reflex #over .stats {
+      visibility: hidden
+    }
+
+    .card.is-reflex #again,
+    .card.is-reflex #again + .rec {
+      position: relative;
+      top: calc(-1 * clamp(12px, 2vmin, 20px))
+    }
+
     #again {
       width: min(100%, 320px);
       min-height: 64px;
