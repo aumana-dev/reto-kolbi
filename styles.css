@@ -2173,7 +2173,7 @@
       --game-offset: clamp(6px, 1vmin, 10px);
       width: min(100%, 96svh);
       max-width: none;
-      height: calc(84svh - 20px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) + var(--game-offset));
+      height: calc(86svh - 20px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) + var(--game-offset));
       min-height: 0;
       margin: 0 auto;
       display: flex;
