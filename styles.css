@@ -2170,7 +2170,7 @@
     }
 
     .wrap {
-      --game-offset: clamp(6px, 1vmin, 10px);
+      --game-offset: clamp(12px, 2vmin, 20px);
       width: min(100%, 96svh);
       max-width: none;
       height: calc(86svh - 20px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) + var(--game-offset));
