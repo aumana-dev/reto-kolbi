@@ -654,7 +654,7 @@
     }
 
     #cnum {
-      font-size: 108px;
+      font-size: 96px;
       font-weight: 800;
       color: #fff;
       text-shadow: 0 2px 18px rgba(40, 184, 168, .55);
@@ -682,7 +682,7 @@
     }
 
     #ov-s {
-      font-size: 76px;
+      font-size: 68px;
       font-weight: 800;
       line-height: 1.1;
       text-shadow: 0 2px 18px rgba(40, 184, 168, .55)
@@ -697,7 +697,7 @@
 
     .stats b {
       display: block;
-      font-size: 25px
+      font-size: 22px
     }
 
     .stats span {
@@ -2170,9 +2170,10 @@
     }
 
     .wrap {
+      --game-offset: clamp(6px, 1vmin, 10px);
       width: min(100%, 96svh);
       max-width: none;
-      height: calc(84svh - 20px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+      height: calc(84svh - 20px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) + var(--game-offset));
       min-height: 0;
       margin: 0 auto;
       display: flex;
@@ -2223,6 +2224,7 @@
       width: 100%;
       height: auto;
       min-height: 0;
+      margin-top: var(--game-offset);
       flex: 1
     }
 
@@ -2402,7 +2404,7 @@
 
     .reflex-game-title strong {
       color: var(--kolbi-green);
-      font: 800 clamp(16px, 2.7vmin, 31px) "Barlow Condensed", sans-serif;
+      font: 800 clamp(15px, 2.4vmin, 28px) "Barlow Condensed", sans-serif;
       letter-spacing: .06em
     }
 
@@ -2413,7 +2415,7 @@
     .reflex-player-label,
     .reflex-score>span {
       color: rgba(245, 247, 239, .72);
-      font: 700 clamp(9px, 1.45vmin, 14px) Manrope, "Segoe UI", sans-serif;
+      font: 700 clamp(9px, 1.3vmin, 13px) Manrope, "Segoe UI", sans-serif;
       letter-spacing: .12em
     }
 
@@ -2424,12 +2426,12 @@
 
     .reflex-timer strong {
       color: #e8ffd7;
-      font: 400 clamp(22px, 4vmin, 42px) "Press Start 2P", "Courier New", monospace;
+      font: 400 clamp(20px, 3.6vmin, 38px) "Press Start 2P", "Courier New", monospace;
       text-shadow: 0 0 16px rgba(50, 195, 50, .55)
     }
 
     #echo-game .reflex-timer strong {
-      font: 700 clamp(29px, 4.5vmin, 49px) Manrope, "Segoe UI", sans-serif;
+      font: 700 clamp(26px, 4vmin, 44px) Manrope, "Segoe UI", sans-serif;
       line-height: 1
     }
 
@@ -2482,7 +2484,7 @@
 
     .reflex-player-label.level-notice {
       color: #ffb264;
-      font-size: clamp(14px, 2vmin, 20px);
+      font-size: clamp(13px, 1.8vmin, 18px);
       text-shadow: 0 0 12px rgba(243, 112, 33, .6)
     }
 
@@ -2580,7 +2582,7 @@
     .reflex-score strong {
       grid-column: 2;
       color: #d7f27f;
-      font: 400 clamp(16px, 2.7vmin, 29px) "Press Start 2P", "Courier New", monospace;
+      font: 400 clamp(15px, 2.4vmin, 26px) "Press Start 2P", "Courier New", monospace;
       text-shadow: 0 0 14px rgba(50, 195, 50, .38)
     }
 
@@ -2597,7 +2599,7 @@
       padding-left: 52px;
       padding-right: 52px;
       flex: 0 0 auto;
-      font-size: clamp(9px, 1.25vmin, 13px)
+      font-size: clamp(9px, 1.15vmin, 12px)
     }
 
     .duel-result {
@@ -2764,14 +2766,19 @@
       font-size: clamp(10px, 1.45vmin, 14px)
     }
 
+    #start .section-label,
+    #echo-intro .section-label {
+      font-size: clamp(10px, 1.3vmin, 13px)
+    }
+
     #start h1,
     #echo-intro h1 {
-      font-size: clamp(31px, 8vw, 52px)
+      font-size: clamp(28px, 7vw, 46px)
     }
 
     #start .sub,
     #echo-intro .sub {
-      font-size: clamp(14px, 1.8vmin, 17px)
+      font-size: clamp(13px, 1.65vmin, 15px)
     }
 
     #mode-select .mode-option strong {
@@ -2784,12 +2791,12 @@
     #echo-intro .rec,
     #over .rec,
     .mode-switch {
-      font-size: clamp(11px, 1.55vmin, 15px)
+      font-size: clamp(10px, 1.4vmin, 14px)
     }
 
     .start-button,
     #over .btn {
-      font-size: clamp(15px, 2.1vmin, 19px)
+      font-size: clamp(14px, 1.9vmin, 17px)
     }
 
     .lb,
@@ -2798,25 +2805,25 @@
     .signal-feedback,
     #ov-t,
     .stats span {
-      font-size: clamp(11px, 1.55vmin, 15px)
+      font-size: clamp(10px, 1.4vmin, 14px)
     }
 
     #count-status,
     #over .sub {
-      font-size: clamp(13px, 1.45vmin, 15px)
+      font-size: clamp(12px, 1.3vmin, 14px)
     }
 
     @media(min-width:481px) {
-      .wrap:has(#mode-select.on) .beone.lg b {
+      .beone.lg b {
         font-size: clamp(35px, 4.2vmin, 48px)
       }
 
-      .wrap:has(#mode-select.on) .beone small,
-      .wrap:has(#mode-select.on) .event-label small {
+      .beone small,
+      .event-label small {
         font-size: clamp(9px, 1.15vmin, 14px)
       }
 
-      .wrap:has(#mode-select.on) .event-label {
+      .event-label {
         font-size: clamp(14px, 1.65vmin, 19px)
       }
     }
