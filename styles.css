@@ -2524,9 +2524,14 @@
       transition: background .1s, border-color .1s, box-shadow .1s, transform .1s
     }
 
-    .reflex-target:nth-child(n+13):nth-child(-n+15) {
+    .reflex-target:nth-child(n+10):nth-child(-n+12) {
       position: relative;
       top: calc(-1 * clamp(2px, .5vmin, 5px))
+    }
+
+    .reflex-target:nth-child(n+13):nth-child(-n+15) {
+      position: relative;
+      top: calc(-1 * clamp(4px, 1vmin, 10px))
     }
 
     .reflex-target.lit {
