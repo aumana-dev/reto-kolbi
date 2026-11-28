@@ -1611,7 +1611,8 @@
     }
 
     .beone small {
-      color: var(--kolbi-green);
+      color: #ff69b4;
+      text-shadow: 0 0 8px rgba(255, 60, 155, .45);
       font-family: Manrope, "Segoe UI", sans-serif;
       font-size: 8px;
       letter-spacing: .16em
