@@ -2315,10 +2315,19 @@
       visibility: hidden
     }
 
+    .card.is-reflex #ov-caption {
+      position: relative;
+      top: clamp(4px, .7vmin, 7px)
+    }
+
     .card.is-reflex #again,
     .card.is-reflex #again + .rec {
       position: relative;
       top: calc(-1 * clamp(12px, 2vmin, 20px))
+    }
+
+    .card.is-reflex #again + .rec {
+      transform: scale(1.25)
     }
 
     #again {
@@ -2792,6 +2801,10 @@
     #over .rec,
     .mode-switch {
       font-size: clamp(10px, 1.4vmin, 14px)
+    }
+
+    #start .rec {
+      font-size: clamp(15px, 1.8vmin, 18px)
     }
 
     .start-button,
