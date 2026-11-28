@@ -2278,6 +2278,12 @@
       margin-bottom: auto
     }
 
+    #start> :not(:last-child),
+    #echo-intro> :not(:last-child) {
+      position: relative;
+      top: calc(-1 * clamp(24px, 3vmin, 32px))
+    }
+
     .start-button {
       width: min(100%, 360px);
       min-height: 64px;
