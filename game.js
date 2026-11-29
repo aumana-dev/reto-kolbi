@@ -5,6 +5,7 @@
     let echoSequence = [], echoInput = [], echoRound = 0, echoLocked = true;
     let echoImage, echoCountTimer;
     const echoTones = [392, 440, 494, 587, 659, 784];
+    const echoLightTimers = new WeakMap();
     const bestKeys = { reflex: 'nr_best_reflex', echo: 'nr_best_echo' };
     const best = { reflex: 0, echo: 0 };
     Object.keys(bestKeys).forEach(mode => {
@@ -173,7 +174,7 @@
       } else {
         S = { score: 0, lives: gameMode === 'echo' ? 1 : 3, streak: 0, maxS: 0, hits: 0, errs: 0, t: gameMode === 'echo' ? Infinity : T, level: 1, items: [], running: false, mode: gameMode };
       }
-      echoSequence = []; echoInput = []; echoRound = 0; echoLocked = true;
+      echoSequence = []; echoInput = []; echoRound = 0; setEchoLocked(true);
       $('#echo-feedback').textContent = '';
       document.querySelectorAll('.echo-pad.lit').forEach(pad => pad.classList.remove('lit'));
       layer.innerHTML = ''; hud(); show('count');
@@ -240,15 +241,26 @@
       }
       hud();
     }
+    function setEchoLocked(locked) {
+      echoLocked = locked;
+      document.querySelectorAll('.echo-pad').forEach(pad => { pad.disabled = locked });
+    }
     function echoNextRound() {
       if (!S?.running || S.mode !== 'echo') return;
       const session = S;
-      echoRound++; echoSequence.push(Math.floor(Math.random() * 6)); echoInput = []; echoLocked = true;
-      $('#echo-status').textContent = 'Ronda ' + echoRound + ' · Observa';
+      echoRound++; echoSequence.push(Math.floor(Math.random() * 6)); echoInput = []; setEchoLocked(true);
+      $('#echo-status').textContent = 'OBSERVA';
+      $('#echo-status').dataset.phase = 'observe';
+      $('#echo-feedback').textContent = '';
       let step = 0;
       const playStep = () => {
         if (S !== session || !session.running) return;
-        if (step >= echoSequence.length) { echoLocked = false; $('#echo-status').textContent = 'Tu turno · ' + echoRound + ' pulsos'; return }
+        if (step >= echoSequence.length) {
+          $('#echo-status').textContent = 'TU TURNO';
+          $('#echo-status').dataset.phase = 'turn';
+          setEchoLocked(false);
+          return;
+        }
         lightEchoPad(echoSequence[step], 360).then(() => { step++; setTimeout(playStep, 180) });
       };
       setTimeout(playStep, echoRound === 1 ? 1420 : 420);
@@ -256,23 +268,36 @@
     function lightEchoPad(index, duration = 180) {
       const pad = document.querySelector('[data-pad="' + index + '"]');
       pad.classList.add('lit'); tone(echoTones[index], .16, 'sine', .16);
-      return new Promise(resolve => setTimeout(() => { pad.classList.remove('lit'); resolve() }, duration));
+      return new Promise(resolve => {
+        const timer = setTimeout(() => {
+          if (echoLightTimers.get(pad) === timer) {
+            pad.classList.remove('lit');
+            echoLightTimers.delete(pad);
+          }
+          resolve();
+        }, duration);
+        echoLightTimers.set(pad, timer);
+      });
     }
     function tapEcho(index) {
       if (!S?.running || S.mode !== 'echo' || echoLocked) return;
       const session = S;
-      echoInput.push(index); lightEchoPad(index, 100);
+      echoInput.push(index); lightEchoPad(index, 300);
       const position = echoInput.length - 1;
       if (echoInput[position] !== echoSequence[position]) {
+        setEchoLocked(true);
         S.lives--; S.errs++; S.streak = 0;
         $('#echo-feedback').textContent = 'Eco incorrecto'; $('#echo-feedback').style.color = 'var(--red)';
         sfx.bad(); card.classList.add('hurt'); setTimeout(() => card.classList.remove('hurt'), 300); hud();
         end(); return;
       }
       if (echoInput.length === echoSequence.length) {
+        setEchoLocked(true);
+        $('#echo-status').textContent = '¡CORRECTO!';
+        $('#echo-status').dataset.phase = 'observe';
         const points = 100 * mult(); S.streak++; S.maxS = Math.max(S.maxS, S.streak); S.hits++; S.score += points;
         $('#echo-feedback').textContent = 'Secuencia conectada · +' + points; $('#echo-feedback').style.color = 'var(--lime)'; sfx.ok(S.streak); hud();
-        echoLocked = true; setTimeout(() => { if (S === session) echoNextRound() }, 720);
+        setTimeout(() => { if (S === session) echoNextRound() }, 720);
       }
     }
     function loop(now) {

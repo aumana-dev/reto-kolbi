@@ -5,7 +5,7 @@ Juegos táctiles para BE-ONE × kölbi (28 nov, Terrazas Lindora), con identidad
 Al entrar se puede elegir entre dos modos:
 
 - **Kölbi Reflejos:** toca el círculo encendido en una cuadrícula de 3 × 7 para sumar puntos. Por ahora está disponible el modo individual, con una cuenta regresiva de 45 segundos.
-- **Eco kölbi:** observa y repite una secuencia de tonos y luces que crece en cada ronda.
+- **Eco kölbi:** observa y repite una secuencia de tonos y luces que crece en cada ronda. Los botones se habilitan cuando aparece «TU TURNO» y se bloquean mientras se muestra «OBSERVA».
 
 Kölbi Reflejos cambia el objetivo al acertarlo y muestra el marcador en una tipografía arcade. Eco kölbi comparte el estilo de Reflejos, muestra los puntos y no tiene límite de tiempo. Termina al primer error sin restar puntos y prepara las imágenes y el sonido antes de la cuenta regresiva. El logo oficial local está en `assets/kolbi-logo-original.svg` y se usa en la cabecera y el escenario ilustrado `assets/activation-stage.svg`.
 

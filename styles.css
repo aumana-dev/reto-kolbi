@@ -499,7 +499,7 @@
     }
 
     .echo-pad.lit,
-    .echo-pad:active {
+    .echo-pad:not(:disabled):active {
       transform: scale(.96);
       background: rgba(183, 244, 54, .48);
       box-shadow: 0 0 24px rgba(183, 244, 54, .5)
@@ -1961,8 +1961,17 @@
     }
 
     #echo-game #echo-status {
-      color: #bceecf;
+      color: var(--kolbi-orange);
+      font-size: clamp(18px, 2.7vmin, 26px);
       font-weight: 800
+    }
+
+    #echo-game #echo-status[data-phase="turn"] {
+      color: #bceecf
+    }
+
+    .echo-pad:disabled {
+      cursor: default
     }
 
     #echo-back,
@@ -1987,8 +1996,8 @@
     }
 
     .echo-pads {
-      width: min(86%, 420px, 45svh);
-      gap: 12px
+      width: min(86%, 444px, calc(45svh + 24px));
+      gap: 24px
     }
 
     .echo-pad {
@@ -2030,7 +2039,7 @@
     }
 
     .echo-pad.lit,
-    .echo-pad:active {
+    .echo-pad:not(:disabled):active {
       border-color: #fff;
       background: #d7f27f;
       color: #09200f;
