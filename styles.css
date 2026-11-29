@@ -1997,7 +1997,9 @@
 
     .echo-pads {
       width: min(86%, 444px, calc(45svh + 24px));
-      gap: 24px
+      gap: 24px;
+      position: relative;
+      top: calc(-1 * clamp(16px, 2.5vmin, 24px))
     }
 
     .echo-pad {
