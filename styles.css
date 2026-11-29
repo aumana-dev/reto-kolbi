@@ -2809,7 +2809,8 @@
       font-size: clamp(10px, 1.4vmin, 14px)
     }
 
-    #start .rec {
+    #start .rec,
+    #echo-intro .rec {
       font-size: clamp(15px, 1.8vmin, 18px)
     }
 
